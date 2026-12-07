@@ -1,0 +1,20 @@
+## Build and output
+[Bb]in/
+[Oo]bj/
+dist/
+coverage/
+TestResults/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+.vscode/
+.idea/
+.DS_Store
+
+## Package outputs
+*.nupkg
+*.snupkg
+
+## Crash logs
+*.log

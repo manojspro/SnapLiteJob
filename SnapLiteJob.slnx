@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SnapLiteJob/SnapLiteJob.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SnapLiteJob.Tests/SnapLiteJob.Tests.csproj" />
+  </Folder>
+</Solution>
