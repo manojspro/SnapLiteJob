@@ -1,8 +1,13 @@
+using System.Diagnostics.CodeAnalysis;
 namespace SnapLiteJob;
 
 /// <summary>
 /// Primary entry point for enqueueing immediate and delayed background jobs into SnapLiteJob.
 /// </summary>
+[SuppressMessage(
+    "Naming",
+    "CA1711:Identifiers should not have incorrect suffix",
+    Justification = "Represents a background job queue abstraction rather than a collection type.")]
 public interface ISnapJobQueue
 {
     /// <summary>

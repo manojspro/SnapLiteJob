@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using Microsoft.Extensions.DependencyInjection;
 namespace SnapLiteJob;
 /// <summary>
@@ -16,9 +17,11 @@ public interface ISnapLiteJobBuilder
     /// <typeparam name="TJob">The concrete job handler implementing <see cref="ISnapJob{TPayload}"/>.</typeparam>
     /// <typeparam name="TPayload">The payload type handled by <typeparamref name="TJob"/>.</typeparam>
     /// <returns>The same <see cref="ISnapLiteJobBuilder"/>instance for chaining</returns>
-    ISnapLiteJobBuilder AddJob<TJob, TPayload>(ServiceLifetime lifetime = ServiceLifetime.Scoped)
-    where TJob : class, ISnapJob<TPayload>
-    where TPayload : notnull;
+    ISnapLiteJobBuilder AddJob<
+        [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicConstructors)] TJob,
+        TPayload>(ServiceLifetime lifetime = ServiceLifetime.Scoped)
+        where TJob : class, ISnapJob<TPayload>
+        where TPayload : notnull;
     /// <summary>
     /// Registers a strongly typed recurring background job executed on a periodic interval without overlapping runs.
     /// </summary>
@@ -28,8 +31,13 @@ public interface ISnapLiteJobBuilder
     /// <param name="lifetime">The DI service lifetime. Defaul to <see cref="ServiceLifetime.Scoped"/>.</param>
     /// <typeparam name="TJob">The concrete job handler implementing <see cref="ISnapRecurringJob"/>.</typeparam>
     /// <returns>The same <see cref="ISnapLiteJobBuilder"/> instance for chaining.</returns>
-    ISnapLiteJobBuilder AddRecurringJob<TJob>(string name, TimeSpan interval, Action<SnapRecurringJobOptions>? configure = null, ServiceLifetime lifetime = ServiceLifetime.Scoped)
-    where TJob : class, ISnapRecurringJob;
+    ISnapLiteJobBuilder AddRecurringJob<
+        [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicConstructors)] TJob>(
+        string name,
+        TimeSpan interval,
+        Action<SnapRecurringJobOptions>? configure = null,
+        ServiceLifetime lifetime = ServiceLifetime.Scoped)
+        where TJob : class, ISnapRecurringJob;
     /// <summary>
     /// Registers an inline delegate recurring background job executed on a periodic interval without overlapping runs.
     /// </summary>
@@ -42,8 +50,11 @@ public interface ISnapLiteJobBuilder
     /// <summary>
     /// Registers a dead-letter handler invoked in a fresh DI scope whenever a job exhausts all retries.
     /// </summary>
-    /// <typeparam name="THandle">The concrete implementation of <see cref="ISnapDeadLetterHandler"/>.</typeparam>
+    /// <typeparam name="THandler">The concrete implementation of <see cref="ISnapDeadLetterHandler"/>.</typeparam>
     /// <param name="lifetime">The DI service lifetime, Defaults to <see cref="ServiceLifetime.Scoped"/>.</param>
     /// <returns>The same <see cref="ISnapLiteJobBuilder"/> instance for chaining </returns>
-    ISnapLiteJobBuilder AddDeadLetterHandler<THandle>(ServiceLifetime lifetime = ServiceLifetime.Scoped) where THandle : class, ISnapDeadLetterHandler;
+    ISnapLiteJobBuilder AddDeadLetterHandler<
+        [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicConstructors)] THandler>(
+        ServiceLifetime lifetime = ServiceLifetime.Scoped)
+        where THandler : class, ISnapDeadLetterHandler;
 }
