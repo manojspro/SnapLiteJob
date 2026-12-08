@@ -83,7 +83,7 @@ public sealed class SnapLiteJobDiagnostics : IDisposable
             description: "Current number of immediate jobs waiting in the queue."
         );
         _meter.CreateObservableUpDownCounter(
-            name: "snaplitejob.job.delayed",
+            name: "snaplitejob.jobs.delayed",
             observeValue: getDelayedCount,
             unit: "{job}",
             description: "Current number of delayed jobs awaiting dispatch."

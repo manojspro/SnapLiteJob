@@ -30,17 +30,25 @@ public sealed class SnapJobOptions
         {
             ArgumentOutOfRangeException.ThrowIfNegative(MaxRetries.Value, nameof(MaxRetries));
         }
+
         if (RetryBaseDelay.HasValue && RetryBaseDelay.Value <= TimeSpan.Zero)
         {
-            throw new ArgumentOutOfRangeException(nameof(RetryBaseDelay), "RetryBaseDelya must be greated than TimeSpan.Zero");
+            throw new ArgumentOutOfRangeException(nameof(RetryBaseDelay), "RetryBaseDelay must be greater than TimeSpan.Zero.");
         }
+
         if (MaxRetryDelay.HasValue && MaxRetryDelay.Value <= TimeSpan.Zero)
+        {
+            throw new ArgumentOutOfRangeException(nameof(MaxRetryDelay), "MaxRetryDelay must be greater than TimeSpan.Zero.");
+        }
+
+        if (RetryBaseDelay.HasValue && MaxRetryDelay.HasValue && MaxRetryDelay.Value < RetryBaseDelay.Value)
         {
             throw new ArgumentOutOfRangeException(nameof(MaxRetryDelay), "MaxRetryDelay must be greater than or equal to RetryBaseDelay.");
         }
+
         if (Timeout.HasValue && Timeout.Value <= TimeSpan.Zero)
         {
-            throw new ArgumentOutOfRangeException(nameof(Timeout), "Timeout must be greater than TimeSpan Zero.");
+            throw new ArgumentOutOfRangeException(nameof(Timeout), "Timeout must be greater than TimeSpan.Zero.");
         }
     }
 }

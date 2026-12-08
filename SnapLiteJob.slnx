@@ -1,4 +1,7 @@
 <Solution>
+  <Folder Name="/samples/">
+    <Project Path="samples/SnapLiteJob.SampleApi/SnapLiteJob.SampleApi.csproj" />
+  </Folder>
   <Folder Name="/src/">
     <Project Path="src/SnapLiteJob/SnapLiteJob.csproj" />
   </Folder>
