@@ -2,11 +2,11 @@
     <PropertyGroup>
         <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
         <PackageId>SnapLiteJob</PackageId>
-        <Version>1.0.0</Version>
+        <Version>1.0.1</Version>
+        <PackageReleaseNotes>Updated documentation and project URLs to the official MPrifact Docs Hub (https://mprifact.pages.dev/nuget/snap-lite-job).</PackageReleaseNotes>
         <Description>Snappy, lightweight, simple yet powerful zero-DB background job handler for .NET — Hangfire simplicity without the database bloat. Gets your job done with minimal code and configuration.</Description>
         <PackageTags>background-jobs;job-queue;channels;hostedservice;lightweight;hangfire-alternative;native-aot;opentelemetry;dotnet</PackageTags>
         <PackageIcon>icon.png</PackageIcon>
-        <PackageReleaseNotes>Initial v1.0.0 release: zero-DB background jobs, fresh DI scope per attempt, bounded Channel backpressure, exponential backoff + jitter retries, per-job timeouts, dead-letter hooks, delayed and recurring jobs, graceful Kubernetes shutdown draining, 100% Native AOT compatibility, and OpenTelemetry/.NET Aspire metrics.</PackageReleaseNotes><!-- Native AOT & Trimming -->
 
         <!-- Native AOT & Trimming -->
         <IsAotCompatible>true</IsAotCompatible>

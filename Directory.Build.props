@@ -12,7 +12,7 @@
     <Authors>Manoj</Authors>
     <Company>manojspro</Company>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
-    <PackageProjectUrl>https://snaplitejob.pages.dev</PackageProjectUrl>
+    <PackageProjectUrl>https://mprifact.pages.dev/nuget/snap-lite-job</PackageProjectUrl>
     <RepositoryUrl>https://github.com/manojspro/SnapLiteJob</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PublishRepositoryUrl>true</PublishRepositoryUrl>

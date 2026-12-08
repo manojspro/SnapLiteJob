@@ -7,7 +7,7 @@ Snappy, lightweight, simple yet powerful zero-DB background job handler for .NET
 [![CI](https://github.com/manojspro/SnapLiteJob/actions/workflows/ci.yml/badge.svg)](https://github.com/manojspro/SnapLiteJob/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 
-**Docs & Guides:** [https://snaplitejob.pages.dev](https://snaplitejob.pages.dev)
+**Docs & Guides:** [https://mprifact.pages.dev/nuget/snap-lite-job](https://mprifact.pages.dev/nuget/snap-lite-job)
 
 ---
 
